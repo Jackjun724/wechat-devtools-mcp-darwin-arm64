@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wechat-devtools-mcp-darwin-arm64"
+version = "0.9.6.post1"
+description = "Fork of wechat-devtools-mcp with the macOS cdp_enabled `wechat_ide open` project-load fix"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Jackjun724" },
+]
+keywords = ["mcp", "wechat", "devtools", "miniprogram", "weapp"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+]
+dependencies = [
+  "mcp[cli]",
+  "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+screenshot = ["pillow>=9.0"]
+
+[project.urls]
+Homepage = "https://github.com/Jackjun724/wechat-devtools-mcp-darwin-arm64"
+Repository = "https://github.com/Jackjun724/wechat-devtools-mcp-darwin-arm64.git"
+Issues = "https://github.com/Jackjun724/wechat-devtools-mcp-darwin-arm64/issues"
+Upstream = "https://github.com/WaterTian/wechat-devtools-mcp"
+
+[project.scripts]
+wechat-devtools-mcp = "wechat_devtools_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["wechat_devtools_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "wechat_devtools_mcp",
+  "README.md",
+  "LICENSE",
+]
